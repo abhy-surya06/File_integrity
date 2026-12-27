@@ -1,0 +1,101 @@
+{
+  "folder": "/Users/abhaysuryar/Desktop/pbl/sample_folder",
+  "baseline": {
+    ".DS_Store": "f95e6ae3ba49f89566131527254faab33e299edf62c15727f69f9f6f8c14e6a6",
+    "notes.txt": "9cc12350485cf7880eb6758edbf389d6728b560d4545d1baa630f3d9053126c8",
+    "config.ini": "9844f3630c1726c745398bf5d97af53a07bf00624e24f0877a2e9871a0e34364",
+    "students.csv": "d67d4d2329498c328bdf93ad7a9a160c90c46a7b93046c134a9ffc619ef782ce"
+  },
+  "created": "2026-12-26 11:55:24",
+  "log": [
+    {
+      "time": "2026-12-26 11:55:35",
+      "status": "deleted",
+      "file": "notes.txt"
+    },
+    {
+      "time": "2026-12-26 11:55:35",
+      "status": "modified",
+      "file": ".DS_Store"
+    },
+    {
+      "time": "2026-12-26 11:55:24",
+      "status": "baseline",
+      "file": "4 files in /Users/abhaysuryar/Desktop/pbl/sample_folder"
+    },
+    {
+      "time": "2026-12-26 11:55:14",
+      "status": "baseline",
+      "file": "3 files in /Users/abhaysuryar/Desktop/pbl/sample_folder"
+    },
+    {
+      "time": "2026-12-26 10:23:05",
+      "status": "baseline",
+      "file": "4 files in /Users/abhaysuryar/Desktop/pbl/sample_folder"
+    },
+    {
+      "time": "2026-12-26 10:22:58",
+      "status": "modified",
+      "file": ".DS_Store"
+    },
+    {
+      "time": "2026-12-26 10:22:50",
+      "status": "modified",
+      "file": ".DS_Store"
+    },
+    {
+      "time": "2026-12-26 10:22:41",
+      "status": "deleted",
+      "file": "notes.txt"
+    },
+    {
+      "time": "2026-12-26 10:22:17",
+      "status": "baseline",
+      "file": "4 files in /Users/abhaysuryar/Desktop/pbl/sample_folder"
+    },
+    {
+      "time": "2026-12-26 08:34:23",
+      "status": "modified",
+      "file": ".DS_Store"
+    },
+    {
+      "time": "2026-12-26 08:33:58",
+      "status": "deleted",
+      "file": "notes.txt"
+    },
+    {
+      "time": "2026-12-26 08:33:58",
+      "status": "modified",
+      "file": ".DS_Store"
+    },
+    {
+      "time": "2026-12-26 08:32:51",
+      "status": "baseline",
+      "file": "4 files in /Users/abhaysuryar/Desktop/pbl/sample_folder"
+    },
+    {
+      "time": "2026-12-26 08:32:28",
+      "status": "added",
+      "file": ".DS_Store"
+    },
+    {
+      "time": "2026-12-26 08:30:32",
+      "status": "added",
+      "file": ".DS_Store"
+    },
+    {
+      "time": "2026-12-26 08:30:25",
+      "status": "deleted",
+      "file": "notes.txt"
+    },
+    {
+      "time": "2026-12-26 08:28:59",
+      "status": "baseline",
+      "file": "3 files in /Users/abhaysuryar/Desktop/pbl/sample_folder"
+    }
+  ],
+  "last": [
+    "modified|.DS_Store|4d1f4f709b9d466f214d7141e1206f06c431e3d98f4c87aaddc18f405d2ceee7",
+    "deleted|notes.txt|"
+  ]
+}

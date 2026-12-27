@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File Integrity Monitor</title>
+<style>
+body{margin:0;background:#eef2f5;color:#132a3a;font:16px/1.5 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:24px 16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text]{flex:1;min-width:220px;padding:10px;border:1px solid #c9d4dc;border-radius:4px;font:inherit}
+button{padding:10px 14px;border:0;border-radius:4px;background:#132a3a;color:#fff;font:inherit;cursor:pointer}
+#status{margin:16px 0;padding:18px;background:#fff;border-left:10px solid #c9d4dc;font-size:1.3rem}
+#status.ok{border-color:#177245}#status.bad{border-color:#b3261e}
+.scroll{overflow-x:auto;background:#fff}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 10px;border-bottom:1px solid #c9d4dc}
+.added{color:#1f5fbf}.modified,.unreadable{color:#8a5a00}.deleted{color:#b3261e}
+</style>
+</head>
+<body>
+<main>
+  <h1>File Integrity Monitor</h1>
+  <div class="row">
+    <input type="text" id="folder" value="sample_folder" aria-label="Folder to monitor">
+    <button id="base">Create baseline</button>
+    <button id="scan">Scan now</button>
+    <label><input type="checkbox" id="auto"> Scan every 5 seconds</label>
+  </div>
+  <div id="status" role="status">Create a baseline to start monitoring.</div>
+  <p id="info"></p>
+  <h2>Changes since baseline</h2>
+  <div class="scroll"><table><thead><tr><th>File</th><th>Status</th><th>Old hash</th><th>New hash</th></tr></thead><tbody id="changes"></tbody></table></div>
+  <h2>History</h2>
+  <div class="scroll"><table><thead><tr><th>Time</th><th>Event</th><th>Details</th></tr></thead><tbody id="log"></tbody></table></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let busy = false, first = true;
+
+async function api(url, body) {
+  const res = await fetch(url, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {});
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error);
+  return data;
+}
+
+// textContent (not innerHTML) so a strange file name can't inject HTML
+function fill(id, rows) {
+  $(id).replaceChildren(...rows.map(cells => {
+    const tr = document.createElement("tr");
+    cells.forEach(([text, cls]) => {
+      const td = document.createElement("td");
+      td.textContent = text; td.className = cls || "";
+      tr.append(td);
+    });
+    return tr;
+  }));
+}
+
+function show(text, cls) { $("status").textContent = text; $("status").className = cls || ""; }
+
+async function refresh() {
+  const s = await api("/api/state");
+  if (first && s.folder) { $("folder").value = s.folder; show("Baseline loaded. Scan to check it."); }
+  first = false;
+  $("info").textContent = s.folder ? `Watching ${s.folder} (${s.count} files, baseline ${s.created})` : "";
+  fill("log", s.log.map(e => [[e.time], [e.status, e.status], [e.file]]));
+}
+
+async function act(fn) {
+  if (busy) return;
+  busy = true;
+  try { await fn(); await refresh(); }
+  catch (e) { show(e.message, "bad"); }
+  busy = false;
+}
+
+const scan = () => act(async () => {
+  const r = await api("/api/scan", {});
+  const n = r.changes.length;
+  show(n ? `${n} change(s) detected at ${r.time}` : `All ${r.unchanged} files intact at ${r.time}`, n ? "bad" : "ok");
+  fill("changes", r.changes.map(c => [[c.file], [c.status, c.status], [c.old.slice(0, 12)], [c.new.slice(0, 12)]]));
+});
+
+$("scan").onclick = scan;
+$("base").onclick = () => {
+  if ($("info").textContent && !confirm("Replace the current baseline? Current changes will be treated as trusted.")) return;
+  act(async () => {
+    const r = await api("/api/baseline", {folder: $("folder").value});
+    fill("changes", []);
+    show(`Baseline saved: ${r.count} files` + (r.unreadable.length ? `, ${r.unreadable.length} unreadable` : ""), "ok");
+  });
+};
+setInterval(() => { if ($("auto").checked) scan(); }, 5000);
+act(async () => {});
+</script>
+</body>
+</html>
