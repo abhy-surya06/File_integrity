@@ -30,7 +30,3 @@ Files: `monitor.py` (logic), `app.py` (Flask server), `templates/index.html` (in
 ## Future ideas
 Email alerts, real-time watching with `watchdog`, login page, CSV report export.
 
-## Viva questions
-- **Why SHA-256 and not MD5?** MD5 collisions can be produced deliberately.
-- **What is a baseline?** The trusted snapshot that later scans are compared with.
-- **Why read in chunks?** Large files then don't have to fit in memory.
